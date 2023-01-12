@@ -53,7 +53,7 @@ class ComplexGrassmann(Manifold):
                                  + 1j*np.random.randn(self._n, self._p)))
             return q
 
-        X = np.zeros((self._k, self._n, self._p), np.complex_)
+        X = np.zeros((self._k, self._n, self._p), np.complex128)
         for i in range(self._k):
             X[i], _ = np.linalg.qr((np.random.randn(self._n, self._p)
                                     + 1j*np.random.randn(self._n, self._p)))

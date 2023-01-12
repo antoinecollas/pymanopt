@@ -30,7 +30,7 @@ class HermitianPositiveDefinite(EuclideanEmbeddedSubmanifold):
         # Generate an orthogonal matrix. Annoyingly qr decomp isn't
         # vectorized so need to use a for loop. Could be done using
         # svd but this is slower for bigger matrices.
-        u = np.zeros((self._k, self._n, self._n), dtype=np.complex)
+        u = np.zeros((self._k, self._n, self._n), dtype=np.complex128)
         for i in range(self._k):
             u[i], r = la.qr(
                 rnd.randn(self._n, self._n)+1j*rnd.randn(self._n, self._n))
@@ -52,8 +52,8 @@ class HermitianPositiveDefinite(EuclideanEmbeddedSubmanifold):
         k = self._k
         n = self._n
         if k != 1:
-            return np.zeros((k, n, n), dtype=np.complex)
-        return np.zeros((n, n), dtype=np.complex)
+            return np.zeros((k, n, n), dtype=np.complex128)
+        return np.zeros((n, n), dtype=np.complex128)
 
     def inner(self, x, u, v):
         return np.real(
@@ -89,12 +89,12 @@ class HermitianPositiveDefinite(EuclideanEmbeddedSubmanifold):
             x_sqrt = q@np.diag(np.sqrt(d))@q.conj().T
             x_isqrt = q@np.diag(1/np.sqrt(d))@q.conj().T
         else:
-            temp = np.zeros(q.shape, dtype=np.complex)
+            temp = np.zeros(q.shape, dtype=np.complex128)
             for i in range(q.shape[0]):
                 temp[i, :, :] = np.diag(np.sqrt(d[i, :]))[np.newaxis, :, :]
             x_sqrt = multiprod(multiprod(q, temp), multihconj(q))
 
-            temp = np.zeros(q.shape, dtype=np.complex)
+            temp = np.zeros(q.shape, dtype=np.complex128)
             for i in range(q.shape[0]):
                 temp[i, :, :] = np.diag(1/np.sqrt(d[i, :]))[np.newaxis, :, :]
             x_isqrt = multiprod(multiprod(q, temp), multihconj(q))
@@ -103,7 +103,7 @@ class HermitianPositiveDefinite(EuclideanEmbeddedSubmanifold):
         if k == 1:
             e = q@np.diag(np.exp(d))@q.conj().T
         else:
-            temp = np.zeros(q.shape, dtype=np.complex)
+            temp = np.zeros(q.shape, dtype=np.complex128)
             for i in range(q.shape[0]):
                 temp[i, :, :] = np.diag(np.exp(d[i, :]))[np.newaxis, :, :]
             d = temp
@@ -125,12 +125,12 @@ class HermitianPositiveDefinite(EuclideanEmbeddedSubmanifold):
             x_sqrt = q@np.diag(np.sqrt(d))@q.conj().T
             x_isqrt = q@np.diag(1/np.sqrt(d))@q.conj().T
         else:
-            temp = np.zeros(q.shape, dtype=np.complex)
+            temp = np.zeros(q.shape, dtype=np.complex128)
             for i in range(q.shape[0]):
                 temp[i, :, :] = np.diag(np.sqrt(d[i, :]))[np.newaxis, :, :]
             x_sqrt = multiprod(multiprod(q, temp), multihconj(q))
 
-            temp = np.zeros(q.shape, dtype=np.complex)
+            temp = np.zeros(q.shape, dtype=np.complex128)
             for i in range(q.shape[0]):
                 temp[i, :, :] = np.diag(1/np.sqrt(d[i, :]))[np.newaxis, :, :]
             x_isqrt = multiprod(multiprod(q, temp), multihconj(q))
@@ -139,7 +139,7 @@ class HermitianPositiveDefinite(EuclideanEmbeddedSubmanifold):
         if k == 1:
             log = q@np.diag(np.log(d))@q.conj().T
         else:
-            temp = np.zeros(q.shape, dtype=np.complex)
+            temp = np.zeros(q.shape, dtype=np.complex128)
             for i in range(q.shape[0]):
                 temp[i, :, :] = np.diag(np.log(d[i, :]))[np.newaxis, :, :]
             d = temp

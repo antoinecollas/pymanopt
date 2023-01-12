@@ -52,7 +52,7 @@ class _ComplexEuclidean(EuclideanEmbeddedSubmanifold):
         return (X + Y) / 2
 
     def zerovec(self, X):
-        return np.zeros(self._shape, dtype=np.complex)
+        return np.zeros(self._shape, dtype=np.complex128)
 
 
 class ComplexEuclidean(_ComplexEuclidean):

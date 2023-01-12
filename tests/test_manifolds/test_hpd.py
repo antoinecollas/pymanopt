@@ -26,7 +26,7 @@ class TestSingleHermitianPositiveDefiniteManifold(TestCase):
         x = man.rand()
 
         assert np.shape(x) == (n, n)
-        assert x.dtype == np.complex
+        assert x.dtype == np.complex128
 
         # Check symmetry
         np_testing.assert_allclose(x, multiherm(x))
@@ -176,7 +176,7 @@ class TestMultiHermitianPositiveDefiniteManifold(TestCase):
         x = man.rand()
 
         assert np.shape(x) == (k, n, n)
-        assert x.dtype == np.complex
+        assert x.dtype == np.complex128
 
         # Check symmetry
         np_testing.assert_allclose(x, multiherm(x))
@@ -341,7 +341,7 @@ class TestSingleSpecialHermitianPositiveDefiniteManifold(TestCase):
         y = man.rand()
 
         assert np.shape(x) == (n, n)
-        assert x.dtype == np.complex
+        assert x.dtype == np.complex128
 
         # Check symmetry
         np_testing.assert_allclose(x, multiherm(x))
@@ -368,7 +368,7 @@ class TestSingleSpecialHermitianPositiveDefiniteManifold(TestCase):
         v = man.randvec(x)
 
         assert np.shape(x) == (n, n)
-        assert x.dtype == np.complex
+        assert x.dtype == np.complex128
 
         np_testing.assert_allclose(multiherm(u), u)
 
@@ -524,7 +524,7 @@ class TestMultiSpecialHermitianPositiveDefiniteManifold(TestCase):
         y = man.rand()
 
         assert np.shape(x) == (k, n, n)
-        assert x.dtype == np.complex
+        assert x.dtype == np.complex128
 
         # Check symmetry
         np_testing.assert_allclose(x, multiherm(x))
@@ -550,7 +550,7 @@ class TestMultiSpecialHermitianPositiveDefiniteManifold(TestCase):
 
         np_testing.assert_allclose(multiherm(u), u)
 
-        t = np.empty(man._k, dtype=np.complex)
+        t = np.empty(man._k, dtype=np.complex128)
         temp = la.solve(x, u)
         for i in range(man._k):
             t[i] = np.real(np.trace(temp[i, :, :]))
@@ -592,7 +592,7 @@ class TestMultiSpecialHermitianPositiveDefiniteManifold(TestCase):
 
         np.testing.assert_allclose(p, multiherm(p))
 
-        t = np.ones(man._k, dtype=np.complex)
+        t = np.ones(man._k, dtype=np.complex128)
         temp = la.solve(x, p)
         for i in range(man._k):
             t[i] = np.real(np.trace(temp[i, :, :]))
